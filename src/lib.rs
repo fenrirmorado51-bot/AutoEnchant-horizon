@@ -90,15 +90,15 @@ const CROSSBOW: &[EnchantDef] = &[
     e("mending","Mending",1,0), e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const TRIDENT: &[EnchantDef] = &[
-    e("loyalty","Loyalty",3,0), e("impaling","Impaling",5,0),
-    e("riptide","Riptide",3,6), e("channeling","Channeling",1,0),
+    e("loyalty","Loyalty",3,6), e("impaling","Impaling",5,0),
+    e("riptide","Riptide",3,6), e("channeling","Channeling",1,6),
     e("unbreaking","Unbreaking",3,0), e("mending","Mending",1,0),
     e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const MACE: &[EnchantDef] = &[
-    e("density","Density",5,1), e("breach","Breach",4,1),
-    e("wind_burst","Wind Burst",3,0), e("smite","Smite",5,1),
-    e("bane_of_arthropods","Bane of Arthropods",5,1),
+    e("density","Density",5,7), e("breach","Breach",4,7),
+    e("wind_burst","Wind Burst",3,0), e("smite","Smite",5,7),
+    e("bane_of_arthropods","Bane of Arthropods",5,7),
     e("unbreaking","Unbreaking",3,0), e("mending","Mending",1,0),
     e("vanishing_curse","Curse of Vanishing",1,0),
 ];
