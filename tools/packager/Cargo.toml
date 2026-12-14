@@ -1,0 +1,8 @@
+[package]
+name = "autoechant-packager"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+horizon-mods = { git = "https://github.com/GoyDevv/Horizon-Android", rev = "f1a105d", features = ["pack"] }
