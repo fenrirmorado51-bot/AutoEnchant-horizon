@@ -1,0 +1,11 @@
+[package]
+name = "autoechant"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+horizon-mod-sdk = { git = "https://github.com/GoyDevv/Horizon-Android", rev = "f1a105d" }
