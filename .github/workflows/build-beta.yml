@@ -1,0 +1,39 @@
+name: Build AutoEnchant beta
+
+on:
+  push:
+    branches: [autoechant-beta]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.95.0
+          targets: wasm32-unknown-unknown
+
+      - name: Build WebAssembly module
+        run: cargo build --release --target wasm32-unknown-unknown
+
+      - name: Package Horizon component as .hmod
+        run: >-
+          cargo run --manifest-path tools/packager/Cargo.toml --release --
+          target/wasm32-unknown-unknown/release/autoechant.wasm
+          target/horizon-mod/autoechant.hmod
+
+      - name: Upload .hmod beta
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoEnchant-beta
+          path: target/horizon-mod/autoechant.hmod
+          if-no-files-found: error
+          retention-days: 30
