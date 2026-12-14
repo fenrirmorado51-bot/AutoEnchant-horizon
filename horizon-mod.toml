@@ -5,5 +5,5 @@ description = "Configurable automatic enchantments for equipped gear and held it
 authors = ["fenrirmorado51-bot"]
 api = "0.1"
 side = "client"
-capabilities = ["command", "storage", "ui"]
+capabilities = ["command", "game-read", "storage", "ui"]
 experimental = ["ui"]
