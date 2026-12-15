@@ -217,8 +217,22 @@ impl Mod for AutoEnchant {
         state.page();
         Ok((state, Registration::new().on_tick().on_frame()))
     }
-    fn frame(&mut self, _seconds: f32) {\n        // Re-publish the settings page after startup, then periodically. This\n        // also recovers if the host missed the init-time UI update.\n        if self.ui_refresh == 0 {\n            self.page();\n            self.ui_refresh = 30;\n        } else {\n            self.ui_refresh -= 1;\n        }\n    }\n    fn tick(&mut self, tick: u64) {
-        if !self.ui_ready {\n            self.page();\n            self.ui_ready = true;\n        }\n        if tick % 10 != 0 || game::get_player().is_none() { return; }
+    fn frame(&mut self, _seconds: f32) {
+        // Re-publish the settings page after startup, then periodically.
+        // This recovers if the host missed the init-time UI update.
+        if self.ui_refresh == 0 {
+            self.page();
+            self.ui_refresh = 30;
+        } else {
+            self.ui_refresh -= 1;
+        }
+    }
+    fn tick(&mut self, tick: u64) {
+        if !self.ui_ready {
+            self.page();
+            self.ui_ready = true;
+        }
+        if tick % 10 != 0 || game::get_player().is_none() { return; }
         let commands = self.commands();
         if !commands.is_empty() {
             command::run_quiet(&commands);
