@@ -137,7 +137,7 @@ impl AutoEnchant {
         CATEGORIES.iter().map(|c| vec![0; c.enchants.len()]).collect()
     }
     fn load() -> Self {
-        let mut state = Self { category: 0, levels: Self::defaults(), ui_ready: false };
+        let mut state = Self { category: 0, levels: Self::defaults(), ui_ready: false, ui_refresh: 0 };
         if let Some(bytes) = storage::get("category") {
             if let Ok(s) = String::from_utf8(bytes) {
                 state.category = s.trim().parse::<usize>().unwrap_or(0).min(CATEGORIES.len()-1);
@@ -213,9 +213,9 @@ impl Mod for AutoEnchant {
     fn init() -> Result<(Self, Registration), String> {
         let state = Self::load();
         state.page();
-        Ok((state, Registration::new().on_tick()))
+        Ok((state, Registration::new().on_tick().on_frame()))
     }
-    fn tick(&mut self, tick: u64) {
+    fn frame(&mut self, _seconds: f32) {\n        // Re-publish the settings page after startup, then periodically. This\n        // also recovers if the host missed the init-time UI update.\n        if self.ui_refresh == 0 {\n            self.page();\n            self.ui_refresh = 30;\n        } else {\n            self.ui_refresh -= 1;\n        }\n    }\n    fn tick(&mut self, tick: u64) {
         if !self.ui_ready {\n            self.page();\n            self.ui_ready = true;\n        }\n        if tick % 10 != 0 || game::get_player().is_none() { return; }
         let commands = self.commands();
         if !commands.is_empty() {
