@@ -47,8 +47,8 @@ const SHOVEL: &[EnchantDef] = &[
     e("mending","Mending",1,0), e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const HOE: &[EnchantDef] = &[
-    e("efficiency","Efficiency",5,0), e("silk_touch","Silk Touch",1,2),
-    e("fortune","Fortune",3,2), e("unbreaking","Unbreaking",3,0),
+    e("efficiency","Efficiency",5,0), e("silk_touch","Silk Touch",1,8),
+    e("fortune","Fortune",3,8), e("unbreaking","Unbreaking",3,0),
     e("mending","Mending",1,0), e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const HELMET: &[EnchantDef] = &[
