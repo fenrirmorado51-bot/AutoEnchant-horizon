@@ -131,6 +131,8 @@ const FIRST_ENCHANT: u32 = 1000;
 struct AutoEnchant {
     category: usize,
     levels: Vec<Vec<u8>>,
+    ui_ready: bool,
+    ui_refresh: u8,
 }
 impl AutoEnchant {
     fn defaults() -> Vec<Vec<u8>> {
