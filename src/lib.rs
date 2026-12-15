@@ -42,8 +42,8 @@ const AXE: &[EnchantDef] = &[
     e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const SHOVEL: &[EnchantDef] = &[
-    e("efficiency","Efficiency",5,0), e("silk_touch","Silk Touch",1,2),
-    e("fortune","Fortune",3,2), e("unbreaking","Unbreaking",3,0),
+    e("efficiency","Efficiency",5,0), e("silk_touch","Silk Touch",1,8),
+    e("fortune","Fortune",3,8), e("unbreaking","Unbreaking",3,0),
     e("mending","Mending",1,0), e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const HOE: &[EnchantDef] = &[
@@ -97,8 +97,8 @@ const TRIDENT: &[EnchantDef] = &[
 ];
 const MACE: &[EnchantDef] = &[
     e("density","Density",5,7), e("breach","Breach",4,7),
-    e("wind_burst","Wind Burst",3,0), e("smite","Smite",5,7),
-    e("bane_of_arthropods","Bane of Arthropods",5,7),
+    e("wind_burst","Wind Burst",3,0), e("smite","Smite",5,1),
+    e("bane_of_arthropods","Bane of Arthropods",5,1),
     e("unbreaking","Unbreaking",3,0), e("mending","Mending",1,0),
     e("vanishing_curse","Curse of Vanishing",1,0),
 ];
