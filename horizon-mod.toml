@@ -1,6 +1,6 @@
 id = "autoechant"
 name = "AutoEnchant"
-version = "0.1.0"
+version = "0.1.1"
 description = "Configurable automatic enchantments for equipped gear and held items."
 authors = ["fenrirmorado51-bot"]
 api = "0.1"
