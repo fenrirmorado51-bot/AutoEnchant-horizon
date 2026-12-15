@@ -2,7 +2,7 @@ use horizon_mod_sdk::{
     Mod, Registration, command,
     game,
     storage,
-    ui::{self, ButtonWidget, TextWidget, Widget},
+    ui::{self, ButtonWidget, Widget},
 };
 
 #[derive(Clone, Copy)]
@@ -30,8 +30,8 @@ const SWORD: &[EnchantDef] = &[
     e("mending","Mending",1,0), e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const PICKAXE: &[EnchantDef] = &[
-    e("efficiency","Efficiency",5,0), e("silk_touch","Silk Touch",1,2),
-    e("fortune","Fortune",3,2), e("unbreaking","Unbreaking",3,0),
+    e("efficiency","Efficiency",5,0), e("silk_touch","Silk Touch",1,8),
+    e("fortune","Fortune",3,8), e("unbreaking","Unbreaking",3,0),
     e("mending","Mending",1,0), e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const AXE: &[EnchantDef] = &[
@@ -91,7 +91,7 @@ const CROSSBOW: &[EnchantDef] = &[
 ];
 const TRIDENT: &[EnchantDef] = &[
     e("loyalty","Loyalty",3,6), e("impaling","Impaling",5,0),
-    e("riptide","Riptide",3,6), e("channeling","Channeling",1,6),
+    e("riptide","Riptide",3,6), e("channeling","Channeling",1,0),
     e("unbreaking","Unbreaking",3,0), e("mending","Mending",1,0),
     e("vanishing_curse","Curse of Vanishing",1,0),
 ];
@@ -137,7 +137,7 @@ impl AutoEnchant {
         CATEGORIES.iter().map(|c| vec![0; c.enchants.len()]).collect()
     }
     fn load() -> Self {
-        let mut state = Self { category: 0, levels: Self::defaults() };
+        let mut state = Self { category: 0, levels: Self::defaults(), ui_ready: false };
         if let Some(bytes) = storage::get("category") {
             if let Ok(s) = String::from_utf8(bytes) {
                 state.category = s.trim().parse::<usize>().unwrap_or(0).min(CATEGORIES.len()-1);
@@ -169,8 +169,13 @@ impl AutoEnchant {
     }
     fn page(&self) {
         let c = &CATEGORIES[self.category];
+        // Keep the settings page to the same simple button widgets used by
+        // Horizon's official Zoom mod; category information is a button too.
         let mut widgets = vec![
-            Widget::Text(TextWidget { id: 10, text: format!("Category {}/{}: {}", self.category+1, CATEGORIES.len(), c.name), color: 0xFFFFFF }),
+            Widget::Button(ButtonWidget {
+                id: 10,
+                label: format!("Category {}/{}: {}", self.category + 1, CATEGORIES.len(), c.name),
+            }),
             Widget::Button(ButtonWidget { id: PREVIOUS, label: "Previous category".into() }),
             Widget::Button(ButtonWidget { id: NEXT, label: "Next category".into() }),
         ];
@@ -211,7 +216,7 @@ impl Mod for AutoEnchant {
         Ok((state, Registration::new().on_tick()))
     }
     fn tick(&mut self, tick: u64) {
-        if tick % 10 != 0 || game::get_player().is_none() { return; }
+        if !self.ui_ready {\n            self.page();\n            self.ui_ready = true;\n        }\n        if tick % 10 != 0 || game::get_player().is_none() { return; }
         let commands = self.commands();
         if !commands.is_empty() {
             command::run_quiet(&commands);
