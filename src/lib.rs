@@ -35,8 +35,8 @@ const PICKAXE: &[EnchantDef] = &[
     e("mending","Mending",1,0), e("vanishing_curse","Curse of Vanishing",1,0),
 ];
 const AXE: &[EnchantDef] = &[
-    e("efficiency","Efficiency",5,0), e("silk_touch","Silk Touch",1,2),
-    e("fortune","Fortune",3,2), e("sharpness","Sharpness",5,1),
+    e("efficiency","Efficiency",5,0), e("silk_touch","Silk Touch",1,8),
+    e("fortune","Fortune",3,8), e("sharpness","Sharpness",5,1),
     e("smite","Smite",5,1), e("bane_of_arthropods","Bane of Arthropods",5,1),
     e("unbreaking","Unbreaking",3,0), e("mending","Mending",1,0),
     e("vanishing_curse","Curse of Vanishing",1,0),
